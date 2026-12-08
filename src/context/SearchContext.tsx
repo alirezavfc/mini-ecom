@@ -6,7 +6,7 @@ interface SearchContextType {
   setSearch: (value: string) => void;
 }
 
-// Create the search context
+// Create the search context یک Context می‌سازه؛ یعنی راهی برای به‌اشتراک‌گذاشتن یک مقدار بین کامپوننت‌ها.
 export const SearchContext = createContext<SearchContextType | undefined>(
   undefined,
 );

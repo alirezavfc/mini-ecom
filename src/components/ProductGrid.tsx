@@ -37,14 +37,20 @@ function ProductGrid({ products, category, brand, sort }: ProductGridProps) {
       break;
   }
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-start">
-      {sortedProducts.map((product) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-          onAddToCart={() => addToCart(product)}
-        />
-      ))}
+    <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+      {sortedProducts.length > 0 ? (
+        sortedProducts.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            onAddToCart={() => addToCart(product)}
+          />
+        ))
+      ) : (
+        <p className="col-span-full rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-12 text-center text-slate-500">
+          کالایی با این مشخصات پیدا نشد.
+        </p>
+      )}
     </div>
   );
 }

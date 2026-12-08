@@ -9,24 +9,28 @@ interface ProductCardProps {
 
 function ProductCard({ product, onAddToCart }: ProductCardProps) {
   return (
-    <div className="rounded-lg border p-4 shadow-mdrounded-lg border p-4 shadow-md transition duration-300 hover:shadow-2xl hover:scale-105 flex flex-col">
+    <article className="group flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-md sm:p-5">
       <Link to={`/product/${product.id}`}>
         <img
           loading="lazy"
-          className="w-full h-48 object-contain cursor-pointer"
+          className="h-44 w-full rounded-xl bg-stone-50 object-contain p-3 transition-transform duration-200 group-hover:scale-[1.02] sm:h-48"
           src={product.image}
           alt={product.name}
         />
-        <p className="font-bold text-lg mb-5 cursor-pointer">{product.name}</p>
+        <p className="mb-3 mt-4 text-base font-semibold leading-6 text-slate-800 transition-colors group-hover:text-teal-800">
+          {product.name}
+        </p>
       </Link>
-      <p className="text-sm mb-3">{formatPrice(product.price)}</p>
+      <p className="mb-4 text-sm font-medium text-slate-500">
+        {formatPrice(product.price)}
+      </p>
       <button
-        className="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-lg transition-transform duration-300 hover:scale-[1.02]"
+        className="mt-auto w-full rounded-xl bg-teal-800 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
         onClick={onAddToCart}
       >
         افزودن به سبد خرید
       </button>
-    </div>
+    </article>
   );
 }
 

@@ -1,4 +1,4 @@
-interface FilterSidebarProps {
+export interface FilterSidebarProps {
   setCategory: (category: string) => void;
   setBrand: (brand: string) => void;
   setSort: (sort: string) => void;
@@ -17,11 +17,14 @@ function FilterSidebar({
   brand,
   sort,
 }: FilterSidebarProps) {
+  const optionClass =
+    "flex cursor-pointer items-center gap-2 rounded-lg py-1 text-sm text-slate-600 transition-colors hover:text-teal-800";
+
   return (
-    <aside className="flex flex-col bg-white border rounded-xl p-10 shadow-md w-64 gap-8 md:sticky md:top-24 mx-auto md:mx-0">
+    <aside className="flex w-full flex-col gap-6 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm md:sticky md:top-24 md:mx-0 md:w-64 md:gap-7 md:p-7">
       <div className="flex flex-col gap-1">
-        <p className="font-semibold text-gray-700 mb-3">دسته‌بندی کالاها:</p>
-        <label className="flex items-center gap-2 cursor-pointer">
+        <p className="mb-2 font-semibold text-slate-800">دسته‌بندی کالاها:</p>
+        <label className={optionClass}>
           <input
             type="radio"
             name="category"
@@ -31,7 +34,7 @@ function FilterSidebar({
           />
           موبایل
         </label>
-        <label className="flex items-center gap-2 cursor-pointer">
+        <label className={optionClass}>
           <input
             type="radio"
             name="category"
@@ -41,8 +44,7 @@ function FilterSidebar({
           />
           لپ تاپ
         </label>
-
-        <label className="flex items-center gap-2 cursor-pointer">
+        <label className={optionClass}>
           <input
             type="radio"
             name="category"
@@ -55,89 +57,43 @@ function FilterSidebar({
       </div>
 
       <div className="flex flex-col gap-1">
-        <p className="font-semibold text-gray-700 mb-3">برند:</p>
-        <label className="flex items-center gap-2 cursor-pointer">
-          <input
-            type="radio"
-            name="brand"
-            value="Apple"
-            onChange={(e) => setBrand(e.target.value)}
-            checked={brand === "Apple"}
-          />
-          Apple
-        </label>
-        <label className="flex items-center gap-2 cursor-pointer">
-          <input
-            type="radio"
-            name="brand"
-            value="HTC"
-            onChange={(e) => setBrand(e.target.value)}
-            checked={brand === "HTC"}
-          />
-          HTC
-        </label>
-        <label className="flex items-center gap-2 cursor-pointer">
-          <input
-            type="radio"
-            name="brand"
-            value="Lenovo"
-            onChange={(e) => setBrand(e.target.value)}
-            checked={brand === "Lenovo"}
-          />
-          Lenovo
-        </label>
-        <label className="flex items-center gap-2 cursor-pointer">
-          <input
-            type="radio"
-            name="brand"
-            value="Nokia"
-            onChange={(e) => setBrand(e.target.value)}
-            checked={brand === "Nokia"}
-          />
-          Nokia
-        </label>
-        <label className="flex items-center gap-2 cursor-pointer">
-          <input
-            type="radio"
-            name="brand"
-            value="Samsung"
-            onChange={(e) => setBrand(e.target.value)}
-            checked={brand === "Samsung"}
-          />
-          Samsung
-        </label>
-        <label className="flex items-center gap-2 cursor-pointer">
-          <input
-            type="radio"
-            name="brand"
-            value="Sony"
-            onChange={(e) => setBrand(e.target.value)}
-            checked={brand === "Sony"}
-          />
-          Sony
-        </label>
+        <p className="mb-2 font-semibold text-slate-800">برند:</p>
+        {["Apple", "HTC", "Lenovo", "Nokia", "Samsung", "Sony"].map(
+          (brandName) => (
+            <label className={optionClass} key={brandName}>
+              <input
+                type="radio"
+                name="brand"
+                value={brandName}
+                onChange={(event) => setBrand(event.target.value)}
+                checked={brand === brandName}
+              />
+              {brandName}
+            </label>
+          ),
+        )}
       </div>
 
       <div className="flex flex-col gap-1">
-        <p className="font-semibold text-gray-700 mb-3">
+        <p className="mb-2 font-semibold text-slate-800">
           مرتب‌سازی براساس قیمت:
         </p>
-        <label className="flex items-center gap-2 cursor-pointer">
+        <label className={optionClass}>
           <input
             type="radio"
             name="price"
             value="ascending"
-            onChange={(e) => setSort(e.target.value)}
+            onChange={(event) => setSort(event.target.value)}
             checked={sort === "ascending"}
           />
           ارزان‌ترین
         </label>
-        <label className="flex items-center gap-2 cursor-pointer">
+        <label className={optionClass}>
           <input
             type="radio"
             name="price"
             value="descending"
-            onChange={(e) => setSort(e.target.value)}
+            onChange={(event) => setSort(event.target.value)}
             checked={sort === "descending"}
           />
           گرانترین
@@ -145,7 +101,7 @@ function FilterSidebar({
       </div>
 
       <button
-        className="w-full py-2 rounded-lg border hover:bg-gray-100 transition duration-200"
+        className="mt-1 w-full rounded-xl border border-stone-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-stone-400 hover:bg-stone-50"
         onClick={clearFilters}
       >
         پاک کردن فیلترها

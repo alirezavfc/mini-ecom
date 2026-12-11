@@ -27,6 +27,8 @@ export function CartProvider({ children }: CartProviderProps) {
               quantity: item.quantity + 1,
             };
           }
+          // Keep other cart items unchanged in the new array.
+
           return item;
         });
       }
